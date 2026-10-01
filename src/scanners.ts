@@ -34,6 +34,13 @@ export function runGitleaks(root: string): ScannerRun {
   }
 }
 
+/** Rules that fire on harmless seed data (a bcrypt hash is not a secret). */
+const NOISY_SEMGREP_RULES = /detected-bcrypt-hash/;
+
+function shorten(s: string, max = 110): string {
+  return s.length <= max ? s : s.slice(0, max - 1).trimEnd() + "…";
+}
+
 export function runSemgrep(root: string): ScannerRun {
   const name = "semgrep";
   if (!has("semgrep")) return skipped(name, "not installed (brew install semgrep)");
@@ -41,11 +48,11 @@ export function runSemgrep(root: string): ScannerRun {
   try {
     const json = JSON.parse(r.stdout);
     const sev: Record<string, Severity> = { ERROR: "high", WARNING: "medium", INFO: "low" };
-    return { name, status: "ran", findings: (json.results ?? []).map((x: any) => ({
+    return { name, status: "ran", findings: (json.results ?? []).filter((x: any) => !NOISY_SEMGREP_RULES.test(x.check_id)).map((x: any) => ({
       id: `semgrep:${x.check_id}`,
       category: "security" as const,
       severity: sev[x.extra?.severity] ?? "low",
-      title: x.extra?.message?.split("\n")[0] ?? x.check_id,
+      title: shorten(x.extra?.message?.split("\n")[0] ?? x.check_id),
       why: "Insecure code pattern detected by static analysis.",
       fix: x.extra?.fix ?? "See the rule documentation for remediation.",
       file: path.relative(root, x.path),
