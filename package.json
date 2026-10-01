@@ -1,11 +1,19 @@
 {
   "name": "vibefort",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fortify your vibe-coded app. Scan AI-built apps for security, test, deployment and data-safety gaps.",
   "type": "module",
-  "bin": { "vibefort": "dist/cli.js" },
-  "files": ["dist", "assets/logo-light.png", "assets/logo-dark.png"],
-  "engines": { "node": ">=18" },
+  "bin": {
+    "vibefort": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "assets/logo-light.png",
+    "assets/logo-dark.png"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsx src/cli.ts",
@@ -13,9 +21,19 @@
     "test": "vitest run",
     "prepublishOnly": "npm run build && npm test"
   },
-  "keywords": ["security", "scanner", "supabase", "vibe-coding", "lovable", "bolt", "audit"],
+  "keywords": [
+    "security",
+    "scanner",
+    "supabase",
+    "vibe-coding",
+    "lovable",
+    "bolt",
+    "audit"
+  ],
   "license": "UNLICENSED",
-  "dependencies": { "commander": "^12.1.0" },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",

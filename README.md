@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img alt="Vibefort" src="assets/logo-light.png" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/npm/vibefort@0.1.0/assets/logo-dark.png">
+    <img alt="Vibefort" src="https://cdn.jsdelivr.net/npm/vibefort@0.1.0/assets/logo-light.png" width="360">
   </picture>
 </p>
 

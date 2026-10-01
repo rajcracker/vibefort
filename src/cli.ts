@@ -6,7 +6,7 @@ import { toMarkdown, toTerminal } from "./report.js";
 import { scan } from "./scan.js";
 
 const program = new Command();
-program.name("vibefort").description("Fortify your vibe-coded app.").version("0.1.0");
+program.name("vibefort").description("Fortify your vibe-coded app.").version("0.1.1");
 
 program
   .command("scan")
