@@ -1,1 +1,44 @@
-# vibefort
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img alt="Vibefort" src="assets/logo-light.png" width="360">
+  </picture>
+</p>
+
+<p align="center"><b>Fortify your vibe-coded app.</b></p>
+
+Vibefort scans AI-built apps (Lovable, Bolt, Cursor, v0, Replit, Claude Code) for security, test, deployment and data-safety gaps, and produces a scored report card.
+
+## Usage
+
+```bash
+npx vibefort scan ./my-app
+npx vibefort scan ./my-app -o audit/          # also writes audit/results.json and audit/report.md
+npx vibefort scan ./my-app --fail-under 85    # exit 1 below a score (for CI)
+npx vibefort scan ./my-app --no-external      # built-in checks only
+```
+
+## What it checks
+
+Built-in checks (no extra tools needed):
+
+- Supabase service-role key in client code
+- Secret-looking variables with browser-exposed prefixes (`NEXT_PUBLIC_`, `VITE_`)
+- Hardcoded API keys and private keys
+- AI provider calls made directly from the browser
+- `.env` files with values that aren't git-ignored
+- Supabase tables created in migrations without row-level security
+- Missing tests, test script, CI workflow, error tracking, and migrations
+
+If installed, it also runs **gitleaks**, **semgrep** and **npm audit**, and marks any missing tool as skipped.
+
+Scores cover Security (35%), Tests (20%), Data safety (20%) and Deployment (15%). Performance (10%) is not measured yet; weights are renormalized until it is.
+
+## Development
+
+```bash
+npm install
+npm run dev -- scan ./some-app
+npm test
+npm run build
+```
