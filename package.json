@@ -1,6 +1,6 @@
 {
   "name": "vibefort",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fortify your vibe-coded app. Scan AI-built apps for security, test, deployment and data-safety gaps.",
   "type": "module",
   "bin": {
