@@ -71,3 +71,18 @@ describe("npm audit parsing", () => {
     expect(f[0]).toMatchObject({ severity: "medium", category: "security" });
   });
 });
+
+import { dedupeAdvisories } from "../src/scan.js";
+import type { Finding } from "../src/types.js";
+
+describe("dedupeAdvisories", () => {
+  const f = (id: string, title: string): Finding => ({ id, title, category: "security", severity: "high", why: "", fix: "" });
+  it("drops osv findings already reported by npm audit, keeps others", () => {
+    const out = dedupeAdvisories([
+      f("vulnerable-dependency", "Vulnerable dependency: next (critical) — RCE"),
+      f("osv-vulnerable-package", "next@16.3.3: 1 known vulnerabilities (X)"),
+      f("osv-vulnerable-package", "@scope/pkg@1.0.0: 2 known vulnerabilities (Y)"),
+    ]);
+    expect(out.map((x) => x.title)).toEqual(["Vulnerable dependency: next (critical) — RCE", "@scope/pkg@1.0.0: 2 known vulnerabilities (Y)"]);
+  });
+});

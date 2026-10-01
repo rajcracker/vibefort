@@ -67,19 +67,52 @@ export function runNpmAudit(root: string): ScannerRun {
   }
 }
 
+function advisoryTitle(v: any): string | undefined {
+  const via = (v.via ?? []).find((x: any) => typeof x === "object" && x.title);
+  return via?.title;
+}
+
 export function parseNpmAudit(json: any): Finding[] {
   const sev: Record<string, Severity> = { critical: "critical", high: "high", moderate: "medium", low: "low" };
   return Object.values<any>(json.vulnerabilities ?? {}).map((v) => ({
     id: "vulnerable-dependency",
     category: "security" as const,
     severity: sev[v.severity] ?? "low",
-    title: `Vulnerable dependency: ${v.name} (${v.severity})`,
+    title: `Vulnerable dependency: ${v.name} (${v.severity})${advisoryTitle(v) ? ` — ${advisoryTitle(v)}` : ""}`,
     why: "A package with a known vulnerability is in your production dependencies.",
     fix: v.fixAvailable ? "Run npm audit fix or upgrade the package." : "No automatic fix; replace or patch the package.",
     file: "package.json",
   }));
 }
 
+export function runOsv(root: string): ScannerRun {
+  const name = "osv-scanner";
+  if (!has("osv-scanner")) return skipped(name, "not installed (brew install osv-scanner)");
+  const r = spawnSync("osv-scanner", ["scan", "source", "--format", "json", "-r", root], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  try {
+    const json = JSON.parse(r.stdout || "{}");
+    const findings: Finding[] = [];
+    for (const res of json.results ?? [])
+      for (const pkg of res.packages ?? []) {
+        if (!pkg.vulnerabilities?.length) continue;
+        const devOnly = (pkg.dependency_groups ?? []).length > 0 && (pkg.dependency_groups as string[]).every((g) => g === "dev");
+        const sev = devOnly ? "low" : pkg.groups?.some((g: any) => Number(g.max_severity) >= 9) ? "critical" : pkg.groups?.some((g: any) => Number(g.max_severity) >= 7) ? "high" : "medium";
+        findings.push({
+          id: "osv-vulnerable-package",
+          category: "security",
+          severity: sev,
+          title: `${pkg.package.name}@${pkg.package.version}${devOnly ? " (dev only)" : ""}: ${pkg.vulnerabilities.length} known vulnerabilities (${pkg.vulnerabilities.slice(0, 3).map((v: any) => v.id).join(", ")})`,
+          why: "A dependency has published security advisories.",
+          fix: "Upgrade to a patched version.",
+          file: path.relative(root, res.source?.path ?? "") || undefined,
+        });
+      }
+    return { name, status: "ran", findings };
+  } catch (e) {
+    return { name, status: "failed", note: String(e), findings: [] };
+  }
+}
+
 export function runExternalScanners(root: string): ScannerRun[] {
-  return [runGitleaks(root), runSemgrep(root), runNpmAudit(root)];
+  return [runGitleaks(root), runSemgrep(root), runNpmAudit(root), runOsv(root)];
 }
