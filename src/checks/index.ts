@@ -1,6 +1,6 @@
 import type { Check } from "../types.js";
 import { aiCallsFromBrowser, envFileCommitted, hardcodedSecrets, missingRls, publicEnvSecrets, serviceRoleInClient } from "./security.js";
-import { noCi, noErrorTracking, noMigrations, noTests } from "./project.js";
+import { noCi, noErrorTracking, noMigrations, noPrismaMigrations, noTests } from "./project.js";
 
 export const CUSTOM_CHECKS: Check[] = [
   serviceRoleInClient,
@@ -13,4 +13,5 @@ export const CUSTOM_CHECKS: Check[] = [
   noCi,
   noErrorTracking,
   noMigrations,
+  noPrismaMigrations,
 ];

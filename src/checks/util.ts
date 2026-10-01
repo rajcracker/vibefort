@@ -5,10 +5,15 @@ const SERVER_FILE = /(route|server|middleware)\.(t|j)sx?$|\.(test|spec)\.(t|j)sx
 const CODE_EXT = /\.(tsx?|jsx?|mjs|vue|svelte)$/;
 
 /** Heuristic: code that ships to the browser. */
-export function isClientCode(f: SourceFile): boolean {
+export function isClientCode(f: SourceFile, pkg: Record<string, any> | null = null): boolean {
   if (!CODE_EXT.test(f.rel)) return false;
   if (SERVER_PATH.test(f.rel) || SERVER_FILE.test(f.rel)) return false;
-  if (/^['"]use server['"]/m.test(f.content.slice(0, 200))) return false;
+  const head = f.content.slice(0, 300);
+  if (/^\s*['"]use server['"]/m.test(head) || /['"]server-only['"]/.test(f.content)) return false;
+  if (allDeps(pkg).has("next")) {
+    // Next.js runs components on the server by default: only code that opts in, or lives in a components/hooks folder, ships to the browser.
+    return /^\s*['"]use client['"]/m.test(head) || /(^|\/)(components|hooks)\//.test(f.rel);
+  }
   return true;
 }
 

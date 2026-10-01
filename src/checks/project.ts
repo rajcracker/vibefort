@@ -81,3 +81,20 @@ export const noMigrations: Check = ({ files }) => {
         } satisfies Finding,
       ];
 };
+
+export const noPrismaMigrations: Check = ({ files }) => {
+  if (!files.some((f) => /(^|\/)prisma\/schema\.prisma$/.test(f.rel))) return [];
+  return files.some((f) => /(^|\/)prisma\/migrations\/.*\.sql$/.test(f.rel))
+    ? []
+    : [
+        {
+          id: "no-migrations",
+          category: "data",
+          severity: "high",
+          title: "Prisma schema has no committed migrations",
+          why: "Without migration history the database can't be rebuilt or restored on staging, and `db push` can silently drop data.",
+          fix: "Baseline the live schema with `prisma migrate diff`/`migrate resolve`, then use `prisma migrate dev` for every change.",
+          file: "prisma/schema.prisma",
+        } satisfies Finding,
+      ];
+};

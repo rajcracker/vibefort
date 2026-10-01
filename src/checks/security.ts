@@ -1,9 +1,9 @@
 import type { Check, Finding } from "../types.js";
 import { isClientCode, lineOf } from "./util.js";
 
-export const serviceRoleInClient: Check = ({ files }) => {
+export const serviceRoleInClient: Check = ({ files, pkg }) => {
   const out: Finding[] = [];
-  for (const f of files.filter(isClientCode)) {
+  for (const f of files.filter((x) => isClientCode(x, pkg))) {
     const m = /service[_-]role|SERVICE_?ROLE|serviceRoleKey/.exec(f.content);
     if (!m) continue;
     out.push({
@@ -49,9 +49,11 @@ const SECRET_PATTERNS: [string, RegExp][] = [
   ["Private key block", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
 ];
 
-export const hardcodedSecrets: Check = ({ files }) => {
+export const hardcodedSecrets: Check = ({ files, tracked }) => {
   const out: Finding[] = [];
   for (const f of files) {
+    // Untracked files (e.g. a git-ignored .env) never reach the repo; history is covered by gitleaks.
+    if (tracked && !tracked.has(f.rel)) continue;
     if (/\.(md|lock)$/.test(f.rel) || /\.env\.example$/.test(f.rel)) continue;
     for (const [label, re] of SECRET_PATTERNS) {
       const m = re.exec(f.content);
@@ -71,10 +73,10 @@ export const hardcodedSecrets: Check = ({ files }) => {
   return out;
 };
 
-export const aiCallsFromBrowser: Check = ({ files }) => {
+export const aiCallsFromBrowser: Check = ({ files, pkg }) => {
   const out: Finding[] = [];
   const re = /api\.openai\.com|api\.anthropic\.com|dangerouslyAllowBrowser/;
-  for (const f of files.filter(isClientCode)) {
+  for (const f of files.filter((x) => isClientCode(x, pkg))) {
     const m = re.exec(f.content);
     if (!m) continue;
     out.push({
@@ -91,17 +93,17 @@ export const aiCallsFromBrowser: Check = ({ files }) => {
   return out;
 };
 
-export const envFileCommitted: Check = ({ files }) => {
+export const envFileCommitted: Check = ({ files, tracked }) => {
   const gitignore = files.find((f) => f.rel === ".gitignore")?.content ?? "";
   const ignoresEnv = /^\s*\.env(\*|\.\*)?\s*$/m.test(gitignore);
   return files
     .filter((f) => /(^|\/)\.env(\.[a-z]+)?$/.test(f.rel) && !/\.(example|sample|template)$/.test(f.rel))
-    .filter((f) => !ignoresEnv && /=\s*\S/.test(f.content))
+    .filter((f) => (tracked ? tracked.has(f.rel) : !ignoresEnv) && /=\s*\S/.test(f.content))
     .map<Finding>((f) => ({
       id: "env-file-committed",
       category: "security",
       severity: "high",
-      title: `Environment file with values is not git-ignored: ${f.rel}`,
+      title: `Environment file with values is committed: ${f.rel}`,
       why: "Committed .env files leak credentials to everyone with repo access and persist in history.",
       fix: "Add .env to .gitignore, remove it from git (git rm --cached), and rotate every value in it.",
       file: f.rel,

@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import type { SourceFile } from "./types.js";
 
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", ".vercel", ".turbo", "coverage", "audit"]);
-const TEXT_EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".json", ".sql", ".yml", ".yaml", ".toml", ".md", ".html", ".env", ""]);
+const TEXT_EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".json", ".sql", ".prisma", ".yml", ".yaml", ".toml", ".md", ".html", ".env", ""]);
 const MAX_BYTES = 1_000_000;
 
 export function walk(root: string): SourceFile[] {
@@ -37,4 +38,10 @@ export function readPackageJson(root: string): Record<string, any> | null {
   } catch {
     return null;
   }
+}
+
+export function gitTracked(root: string): Set<string> | null {
+  const r = spawnSync("git", ["-C", root, "ls-files", "-z"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  if (r.status !== 0) return null;
+  return new Set(r.stdout.split("\0").filter(Boolean));
 }

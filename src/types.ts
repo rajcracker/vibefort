@@ -23,6 +23,8 @@ export interface ScanContext {
   root: string;
   files: SourceFile[];
   pkg: Record<string, any> | null;
+  /** git-tracked paths (relative), or null when root is not a git repo */
+  tracked: Set<string> | null;
 }
 
 export interface SourceFile {
