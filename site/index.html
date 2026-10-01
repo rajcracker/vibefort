@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibefort — Fortify your vibe-coded app</title>
+<meta name="description" content="Your AI-built app, secure, tested, and production-ready in 7 working days, with proof. Fixed price, before-and-after report card.">
+<meta property="og:title" content="Vibefort — Fortify your vibe-coded app">
+<meta property="og:description" content="Your AI-built app, secure, tested, and production-ready in 7 working days, with proof.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B493B">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #0B493B;
+    --brand-deep: #06312A;
+    --accent: #4BFF8D;
+    --accent-ink: #0A7A52;
+    --bg: #F7FAF8;
+    --surface: #FFFFFF;
+    --ink: #0E1F1A;
+    --muted: #4B5F58;
+    --line: #DCE6E1;
+    --bad: #C2410C;
+    --radius: 14px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 84px 0; }
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: var(--brand); }
+  .eyebrow { font: 600 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 14px; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 640px; margin: 14px 0 0; }
+
+  /* nav */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(247,250,248,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .nav img { height: 34px; width: auto; }
+  .nav nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; }
+  .nav nav a { text-decoration: none; color: var(--muted); }
+  .nav nav a:hover { color: var(--brand); }
+  .nav nav a.btn { color: #fff; }
+  @media (max-width: 760px) { .nav nav a:not(.btn) { display: none; } }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; font-family: inherit; transition: transform .12s, box-shadow .12s, background .12s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--brand-deep); box-shadow: 0 6px 20px -6px rgba(75,255,141,.7); }
+  .btn-primary:hover { box-shadow: 0 10px 26px -6px rgba(75,255,141,.85); }
+  .btn-dark { background: var(--brand); color: #fff; }
+  .btn-ghost { border-color: var(--line); background: var(--surface); color: var(--brand); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+
+  /* hero */
+  .hero { padding: 72px 0 84px; background:
+      radial-gradient(900px 400px at 85% -10%, rgba(75,255,141,.22), transparent 60%),
+      var(--bg); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(36px, 5.6vw, 60px); font-weight: 800; color: var(--brand); }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, rgba(75,255,141,.7) 62%); }
+  .hero .lede { font-size: 19px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .trust span::before { content: "✓"; color: var(--accent-ink); font-weight: 800; margin-right: 7px; }
+
+  /* terminal */
+  .term { background: var(--brand-deep); color: #D8F5E6; border-radius: var(--radius); box-shadow: 0 30px 60px -28px rgba(6,49,42,.65); overflow: hidden; font-family: var(--mono); font-size: 13.5px; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: rgba(255,255,255,.06); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.22); }
+  .term-bar span { margin-left: auto; font-size: 12px; opacity: .6; }
+  .term pre { margin: 0; padding: 18px 20px 22px; overflow-x: auto; line-height: 1.7; }
+  .term .p { color: var(--accent); }
+  .term .dim { opacity: .6; }
+  .term .crit { color: #FF8A65; } .term .high { color: #FFC857; } .term .med { color: #9DD6FF; }
+  .cmdbox { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 10px 10px 16px; font: 500 14px var(--mono); color: var(--brand); width: fit-content; max-width: 100%; }
+  .cmdbox code { overflow-x: auto; white-space: nowrap; }
+  .cmdbox button { font: 600 12px Inter, sans-serif; border: 0; border-radius: 7px; padding: 7px 12px; background: var(--brand); color: #fff; cursor: pointer; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; counter-reset: s; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .step::before { counter-increment: s; content: "0" counter(s); font: 600 13px var(--mono); color: var(--accent-ink); display: block; margin-bottom: 14px; }
+  .card h3 { font-size: 20px; color: var(--brand); margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* included */
+  .band { background: var(--brand); color: #fff; }
+  .band h2 { color: #fff; }
+  .band .lede { color: #B7D6CA; }
+  .band .eyebrow { color: var(--accent); }
+  .grid8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+  @media (max-width: 960px) { .grid8 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid8 { grid-template-columns: 1fr; } }
+  .tile { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 22px; }
+  .tile b { display: block; font-size: 16px; margin-bottom: 8px; color: var(--accent); }
+  .tile ul { margin: 0; padding-left: 18px; color: #D3E9E0; font-size: 14.5px; }
+  .tile li { margin: 4px 0; }
+
+  /* report card */
+  .report { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+  @media (max-width: 820px) { .report { grid-template-columns: 1fr; } }
+  .score-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+  .score-head small { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .big { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .big span { font-size: 20px; color: var(--muted); font-weight: 600; }
+  .before .big { color: var(--bad); } .after .big { color: var(--accent-ink); }
+  .bar { margin: 12px 0; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+  .track { height: 9px; background: #E7EEEA; border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; }
+  .before .fill { background: var(--bad); } .after .fill { background: var(--accent-ink); }
+  .badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 16px; border-radius: 99px; background: var(--brand); color: #fff; font-weight: 600; font-size: 14px; }
+  .badge b { color: var(--accent); }
+  .note { margin-top: 18px; color: var(--muted); font-size: 13.5px; }
+
+  /* schedule */
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 40px; }
+  @media (max-width: 960px) { .days { grid-template-columns: repeat(2, 1fr); } }
+  .day { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .day small { font: 600 12px var(--mono); color: var(--accent-ink); }
+  .day b { display: block; margin: 6px 0 4px; color: var(--brand); }
+  .day p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  /* pricing */
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; align-items: stretch; }
+  @media (max-width: 1020px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .tiers { grid-template-columns: 1fr; } }
+  .tier { display: flex; flex-direction: column; }
+  .tier.feat { border: 2px solid var(--brand); position: relative; box-shadow: 0 24px 48px -28px rgba(11,73,59,.55); }
+  .tier.feat::after { content: "Most popular"; position: absolute; top: -13px; left: 22px; background: var(--accent); color: var(--brand-deep); font: 700 12px Inter; padding: 4px 11px; border-radius: 99px; }
+  .tier h3 { font-size: 18px; }
+  .price { font-size: 38px; font-weight: 800; color: var(--brand); letter-spacing: -0.03em; margin: 12px 0 2px; }
+  .price small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+  .tier ul { list-style: none; margin: 0 0 22px; padding: 0; font-size: 14.5px; color: var(--ink); flex: 1; }
+  .tier li { padding: 6px 0 6px 24px; position: relative; }
+  .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
+  .watch { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .watch p { margin: 0; color: var(--muted); }
+  .watch b { color: var(--brand); }
+
+  /* terms */
+  .terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  @media (max-width: 820px) { .terms { grid-template-columns: 1fr; } }
+
+  /* final cta + footer */
+  .final { text-align: center; }
+  .final .lede { margin-left: auto; margin-right: auto; }
+  .final .cta-row { justify-content: center; }
+  footer { background: var(--brand-deep); color: #A9C9BC; padding: 48px 0 36px; font-size: 14px; }
+  footer img { height: 36px; width: auto; margin-bottom: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+  footer a { color: #D8F5E6; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); background: var(--brand); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" aria-label="Vibefort home"><img src="assets/logo-light.png" alt="Vibefort" width="112" height="34"></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#report">Report card</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-dark" data-cal href="#book">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">For apps built with Lovable, Bolt, Cursor, v0, Replit &amp; Claude Code</div>
+      <h1>Fortify your <em>vibe-coded</em> app.</h1>
+      <p class="lede">Your AI-built app, secure, tested, and production-ready in <b>7 working days</b>, with proof. Fixed price. A before-and-after report card shows exactly what changed.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#scan">Run free Vibefort Scan</a>
+        <a class="btn btn-ghost" data-cal href="#book">Book a discovery call</a>
+      </div>
+      <div class="trust">
+        <span>Fixed scope &amp; price</span>
+        <span>14-day warranty</span>
+        <span>No shared passwords</span>
+      </div>
+    </div>
+    <div class="term" role="img" aria-label="Example output of the vibefort scan command">
+      <div class="term-bar"><i></i><i></i><i></i><span>example output</span></div>
+<pre><span class="p">$</span> npx vibefort scan ./my-app
+
+Vibefort Scan — my-app
+Score: <b>26/100</b>  <span class="dim">(2 critical, 3 high, 2 medium)</span>
+
+  Security     <span class="crit">20</span>
+  Tests        <span class="crit">0</span>
+  Data safety  <span class="high">50</span>
+  Deployment   <span class="high">40</span>
+
+  <span class="crit">[CRITICAL]</span> Table "projects" has no RLS
+  <span class="crit">[CRITICAL]</span> Service-role key in client code
+  <span class="high">[HIGH    ]</span> AI API called from browser
+  <span class="high">[HIGH    ]</span> No CI workflow
+  <span class="med">[MEDIUM  ]</span> No error tracking installed</pre>
+    </div>
+  </div>
+</section>
+
+<section id="scan" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">Free scan</div>
+    <h2>See your top issues in a minute.</h2>
+    <p class="lede">Run Vibefort on your own machine. Your code never leaves it. It checks for exposed keys, missing row-level security, missing tests and CI, vulnerable packages, and more.</p>
+    <div style="margin-top:26px">
+      <div class="cmdbox"><code id="cmd">npx vibefort scan ./my-app</code><button type="button" id="copy">Copy</button></div>
+      <p class="note">Requires Node 18+. A hosted version that scans a GitHub repo for you is coming soon. <a data-cal href="#book">Prefer a human? Book a call.</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>From free scan to production-ready.</h2>
+    <p class="lede">Scanners find problems. Vibefort delivers the outcome, with a fixed scope, a fixed price and a measurable result.</p>
+    <div class="steps">
+      <div class="card step"><h3>Scan</h3><p>Run the free scan for your top issues. Want the full picture? A $300 audit gives a ranked fix plan, and the fee is credited if you book Launch within 14 days.</p></div>
+      <div class="card step"><h3>Launch</h3><p>Seven working days, one clear outcome each day, and a short update every evening: what was done, what's next, anything we need from you.</p></div>
+      <div class="card step"><h3>Prove it</h3><p>You get a before-and-after report card, a recorded handover call, and the Vibefort Verified badge if your app scores 85 or higher.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="included">
+  <div class="wrap">
+    <div class="eyebrow">What's included in Launch</div>
+    <h2>One package. Everything that blocks a safe launch.</h2>
+    <p class="lede">For one small-to-mid app on React, Next.js or Vite with Supabase or Postgres: up to ~15 screens, 20 tables and 2 integrations.</p>
+    <div class="grid8">
+      <div class="tile"><b>Security hardening</b><ul><li>Row-level security fixed</li><li>Exposed secrets removed &amp; rotated</li><li>Auth flows checked</li><li>Rate limits &amp; input validation</li></ul></div>
+      <div class="tile"><b>Test safety net</b><ul><li>End-to-end tests for critical flows</li><li>Unit tests for business logic</li><li>"User A can't read User B" tests</li><li>70%+ logic coverage</li></ul></div>
+      <div class="tile"><b>CI/CD &amp; deploy</b><ul><li>GitHub Actions on every push</li><li>Staging &amp; production</li><li>Custom domain + HTTPS</li></ul></div>
+      <div class="tile"><b>Data safety</b><ul><li>Indexes &amp; constraints fixed</li><li>Automated backups, restore tested</li><li>Version-controlled migrations</li></ul></div>
+      <div class="tile"><b>Performance &amp; cost</b><ul><li>Top 3–5 performance fixes</li><li>Spend limits &amp; alerts on cloud and AI APIs</li></ul></div>
+      <div class="tile"><b>Monitoring</b><ul><li>Error tracking</li><li>Uptime checks</li><li>Alerts to you</li></ul></div>
+      <div class="tile"><b>Docs &amp; handover</b><ul><li>README &amp; architecture page</li><li>"Vibe-code safely" guide</li><li>45-min recorded handover</li></ul></div>
+      <div class="tile"><b>Report card &amp; badge</b><ul><li>Scored on day 1 and on delivery</li><li>Vibefort Verified badge at 85+</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <div class="eyebrow">The proof</div>
+    <h2>A report card you can show your users and investors.</h2>
+    <p class="lede">Every project is scored across five categories on day one and again at delivery.</p>
+    <div class="report">
+      <div class="card before">
+        <div class="score-head"><small>Day 1 · Before</small><div class="big">34<span>/100</span></div></div>
+        <div class="bar"><div class="bar-top"><span>Security</span><span>30</span></div><div class="track"><div class="fill" style="width:30%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Tests</span><span>0</span></div><div class="track"><div class="fill" style="width:2%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Data safety</span><span>50</span></div><div class="track"><div class="fill" style="width:50%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Deployment</span><span>40</span></div><div class="track"><div class="fill" style="width:40%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Performance</span><span>70</span></div><div class="track"><div class="fill" style="width:70%"></div></div></div>
+      </div>
+      <div class="card after">
+        <div class="score-head"><small>Day 7 · After</small><div class="big">91<span>/100</span></div></div>
+        <div class="bar"><div class="bar-top"><span>Security</span><span>94</span></div><div class="track"><div class="fill" style="width:94%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Tests</span><span>88</span></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Data safety</span><span>92</span></div><div class="track"><div class="fill" style="width:92%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Deployment</span><span>95</span></div><div class="track"><div class="fill" style="width:95%"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Performance</span><span>82</span></div><div class="track"><div class="fill" style="width:82%"></div></div></div>
+        <div class="badge"><b>✓</b> Vibefort Verified 91/100</div>
+      </div>
+    </div>
+    <p class="note">Illustrative sample, not a real client. We never name an app that has an unfixed vulnerability.</p>
+  </div>
+</section>
+
+<section id="schedule" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">The 7-day schedule</div>
+    <h2>Progress every day, no silent delays.</h2>
+    <div class="days">
+      <div class="day"><small>DAY 1</small><b>Audit</b><p>Access, full scan, "before" report card.</p></div>
+      <div class="day"><small>DAY 2</small><b>Security</b><p>RLS, secrets, auth, rate limits.</p></div>
+      <div class="day"><small>DAY 3</small><b>Tests</b><p>E2E, unit and cross-user tests.</p></div>
+      <div class="day"><small>DAY 4</small><b>Pipeline</b><p>CI, staging, backups &amp; restore test.</p></div>
+      <div class="day"><small>DAY 5</small><b>Perf &amp; monitoring</b><p>Top fixes, cost limits, alerts.</p></div>
+      <div class="day"><small>DAY 6</small><b>Docs</b><p>README, architecture, "after" report.</p></div>
+      <div class="day"><small>DAY 7</small><b>Launch</b><p>Production deploy, smoke tests, handover call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>Fixed price. No surprises.</h2>
+    <p class="lede">Start free. Move up only when it makes sense.</p>
+    <div class="tiers">
+      <div class="card tier">
+        <h3>Vibefort Scan</h3><div class="price">Free</div><div class="meta">Results in 24 hours</div>
+        <ul><li>Automated top-5 issues summary</li><li>Runs on your machine</li></ul>
+        <a class="btn btn-ghost" href="#scan">Run the scan</a>
+      </div>
+      <div class="card tier">
+        <h3>Vibefort Audit</h3><div class="price">$300</div><div class="meta">₹20,000 · 2 days</div>
+        <ul><li>Full ranked issue list</li><li>Fix plan with effort estimates</li><li>Fee credited toward Launch within 14 days</li></ul>
+        <a class="btn btn-ghost" data-cal href="#book">Book an audit</a>
+      </div>
+      <div class="card tier feat">
+        <h3>Vibefort Launch</h3><div class="price">$1,500</div><div class="meta">₹1,00,000 · 7 working days</div>
+        <ul><li>Everything in the package above</li><li>Before-and-after report card</li><li>Vibefort Verified badge (85+)</li><li>14-day warranty</li></ul>
+        <a class="btn btn-primary" data-cal href="#book">Book a call</a>
+      </div>
+      <div class="card tier">
+        <h3>Launch Plus</h3><div class="price">$3,000</div><div class="meta">₹2,00,000 · 10 working days</div>
+        <ul><li>Everything in Launch</li><li>85%+ test coverage</li><li>Load testing &amp; seed scripts</li><li>Audit logging</li><li>2 weeks post-launch support</li></ul>
+        <a class="btn btn-ghost" data-cal href="#book">Book a call</a>
+      </div>
+    </div>
+    <div class="card watch">
+      <p><b>Vibefort Watch</b> — monthly retainer from $300 to $800/month: dependency and security updates, monitoring alerts, PR reviews, health reports. Month-to-month, 30 days' notice.</p>
+      <a class="btn btn-ghost" data-cal href="#book">Ask about Watch</a>
+    </div>
+    <div class="terms">
+      <div class="card"><h3>Simple payment</h3><p>50% to start, 50% on delivery. Work begins when the first payment clears.</p></div>
+      <div class="card"><h3>Secure access</h3><p>You invite us as a collaborator on GitHub, Supabase and hosting. We never accept shared passwords.</p></div>
+      <div class="card"><h3>You own the code</h3><p>Delivered code transfers to you on final payment. We keep your code private and delete local copies 30 days after handover.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final" id="book">
+  <div class="wrap">
+    <div class="eyebrow">Get started</div>
+    <h2>Ship it like you mean it.</h2>
+    <p class="lede">Run the free scan, or book a 30-minute call and we'll look at your app together.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-cal href="#book">Book a discovery call</a>
+      <a class="btn btn-ghost" href="#scan">Run the free scan</a>
+    </div>
+    <p class="note" style="color:#B7D6CA">Or email <a href="mailto:work@rajendracto.com?subject=Vibefort%20enquiry" style="color:#fff">work@rajendracto.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/logo-dark.png" alt="Vibefort" width="118" height="36">
+      <div>Fortify your vibe-coded app.</div>
+    </div>
+    <div>Built by Rajendra Kumar Nagar · Kota, India<br>
+      <a href="mailto:work@rajendracto.com">work@rajendracto.com</a><br>
+      <a href="https://www.npmjs.com/package/vibefort">npm</a> ·
+      <a href="https://github.com/rajcracker/vibefort">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">Copied</div>
+
+<script>
+  // ── Edit these two values, then redeploy ────────────────────────────
+  var BOOKING_URL = "https://rajendracto.com/contact";
+  var CONTACT_EMAIL = "work@rajendracto.com";
+  // ────────────────────────────────────────────────────────────────────
+  var href = BOOKING_URL || (CONTACT_EMAIL ? "mailto:" + CONTACT_EMAIL + "?subject=Vibefort%20discovery%20call" : "");
+  document.querySelectorAll("[data-cal]").forEach(function (a) {
+    if (href) { a.href = href; if (BOOKING_URL) a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = document.getElementById("cmd").textContent, toast = document.getElementById("toast");
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      toast.textContent = "Copied: " + t;
+    }, function () { toast.textContent = "Select and copy the command"; }).then(function () {
+      toast.classList.add("on"); setTimeout(function () { toast.classList.remove("on"); }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
