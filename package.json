@@ -39,5 +39,14 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajcracker/vibefort.git"
+  },
+  "homepage": "https://github.com/rajcracker/vibefort#readme",
+  "bugs": {
+    "url": "https://github.com/rajcracker/vibefort/issues"
+  },
+  "author": "Rajendra Kumar Nagar"
 }
