@@ -28,8 +28,10 @@ export const noTests: Check = ({ files, pkg }) => {
   return out;
 };
 
+const CI_FILES = /^\.(github|gitea|forgejo)\/workflows\/.*\.ya?ml$|^\.gitlab-ci\.ya?ml$|^\.circleci\/config\.yml$|^azure-pipelines\.ya?ml$|^bitbucket-pipelines\.yml$|^Jenkinsfile$/;
+
 export const noCi: Check = ({ files }) => {
-  const hasCi = files.some((f) => /^\.github\/workflows\/.*\.ya?ml$/.test(f.rel));
+  const hasCi = files.some((f) => CI_FILES.test(f.rel));
   return hasCi
     ? []
     : [
@@ -37,7 +39,7 @@ export const noCi: Check = ({ files }) => {
           id: "no-ci",
           category: "deployment",
           severity: "high",
-          title: "No CI workflow in .github/workflows",
+          title: "No CI configuration found",
           why: "Nothing blocks a broken or insecure change from reaching production.",
           fix: "Add a GitHub Actions workflow running lint, type checks and tests on every push, and protect main.",
         } satisfies Finding,

@@ -129,3 +129,10 @@ describe("false-positive fixes found on real repos", () => {
     expect(s.categories.security).toBe(60); // capped at 2x a single high (20 * 2)
   });
 });
+
+describe("CI detection", () => {
+  it.each([".gitea/workflows/ci.yml", ".github/workflows/ci.yaml", ".gitlab-ci.yml", ".circleci/config.yml", "Jenkinsfile"])("recognises %s", (ci) => {
+    const root = makeApp({ "package.json": "{}", [ci]: "x" });
+    expect(ids(root)).not.toContain("no-ci");
+  });
+});

@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Fortify your vibe-coded app.</b></p>
+<p align="center"><b>Fortify your vibe-coded app.</b><br><a href="https://vibefort.netlify.app">vibefort.netlify.app</a></p>
 
 Vibefort scans AI-built apps (Lovable, Bolt, Cursor, v0, Replit, Claude Code) for security, test, deployment and data-safety gaps, and produces a scored report card.
 
