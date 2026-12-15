@@ -5,14 +5,31 @@
   </picture>
 </p>
 
-<p align="center"><b>Fortify your vibe-coded app.</b><br><a href="https://vibefort.netlify.app">vibefort.netlify.app</a></p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/vibefort"><strong>View on npm</strong></a> ·
+  <a href="https://vibefort.netlify.app">Website</a> ·
+  <a href="https://github.com/rajcracker/vibefort/releases/latest">Latest release</a> ·
+  <a href="https://github.com/rajcracker/vibefort">GitHub</a>
+</p>
 
 Vibefort scans AI-built apps (Lovable, Bolt, Cursor, v0, Replit, Claude Code) for security, test, deployment and data-safety gaps, and produces a scored report card.
 
 **Free for personal, non-commercial use.** For company projects, client work
 or integration into a product, [request a commercial license](COMMERCIAL.md).
 
-## Usage
+## Quick start
+
+Open a terminal in your project folder with Node.js 18 or newer and npm installed.
+Run the [Vibefort npm package](https://www.npmjs.com/package/vibefort) without a global install.
+
+```bash
+npx vibefort@latest scan .
+```
+
+The scan prints a score out of 100 and ranks findings by severity. To see
+suggested fixes, save a report and open `audit/report.md`.
+
+## More commands
 
 ```bash
 npx vibefort scan ./my-app
