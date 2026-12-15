@@ -9,6 +9,9 @@
 
 Vibefort scans AI-built apps (Lovable, Bolt, Cursor, v0, Replit, Claude Code) for security, test, deployment and data-safety gaps, and produces a scored report card.
 
+**Free for personal, non-commercial use.** For company projects, client work
+or integration into a product, [request a commercial license](COMMERCIAL.md).
+
 ## Usage
 
 ```bash
@@ -34,11 +37,44 @@ If installed, it also runs **gitleaks**, **semgrep** and **npm audit**, and mark
 
 Scores cover Security (35%), Tests (20%), Data safety (20%) and Deployment (15%). Performance (10%) is not measured yet; weights are renormalized until it is.
 
-## Development
+## Downloads and privacy
+
+[![Monthly npm downloads](https://img.shields.io/npm/dm/vibefort)](https://www.npmjs.com/package/vibefort)
+
+The counter includes repeat downloads. Vibefort sends no install or usage
+telemetry. By default, no support ID is created. For support, you can generate
+a random ID stored in your user profile at `~/.vibefort/install-id` and share
+it yourself. It is shared across CLI versions on that profile.
 
 ```bash
-npm install
+vibefort install-id --create
+vibefort install-id           # show the ID without creating one
+vibefort install-id --delete
+```
+
+## Development
+
+Use Node.js 24 for development. The packaged CLI supports Node.js 18 and later.
+
+```bash
+npm ci
 npm run dev -- scan ./some-app
 npm test
 npm run build
+npm run smoke
 ```
+
+## Sponsor Vibefort
+
+Want to help fund new checks and ongoing maintenance? Email
+[realmind.in@gmail.com](mailto:realmind.in@gmail.com?subject=Sponsor%20Vibefort)
+to discuss sponsoring Vibefort.
+
+## License
+
+The [Vibefort Non-Commercial License](LICENSE) allows personal use, private
+changes and contributions. Redistribution and commercial use require written
+permission. The [Vibefort name and artwork](TRADEMARK.md) are reserved.
+
+See the [contribution guide](https://github.com/rajcracker/vibefort/blob/main/CONTRIBUTING.md)
+before opening a pull request. Please [report vulnerabilities privately](https://github.com/rajcracker/vibefort/security/advisories/new).
