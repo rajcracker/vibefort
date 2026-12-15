@@ -9,6 +9,9 @@
 
 Vibefort scans AI-built apps (Lovable, Bolt, Cursor, v0, Replit, Claude Code) for security, test, deployment and data-safety gaps, and produces a scored report card.
 
+**Free for personal, non-commercial use.** For company projects, client work
+or integration into a product, [request a commercial license](COMMERCIAL.md).
+
 ## Usage
 
 ```bash
@@ -37,7 +40,7 @@ Scores cover Security (35%), Tests (20%), Data safety (20%) and Deployment (15%)
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run dev -- scan ./some-app
 npm test
 npm run build
@@ -51,9 +54,9 @@ to discuss sponsoring Vibefort.
 
 ## License
 
-Vibefort’s code is available under the [MIT License](LICENSE). You may use,
-modify, distribute, and sell it. Include the copyright and permission notices
-in all copies or substantial portions of the software.
+The [Vibefort Non-Commercial License](LICENSE) allows personal use, private
+changes and contributions. Redistribution and commercial use require written
+permission. The [Vibefort name and artwork](TRADEMARK.md) are reserved.
 
-The Vibefort name and logos are reserved. See [Branding](BRANDING.md) for
-guidance on naming forks and using the artwork.
+See the [contribution guide](https://github.com/rajcracker/vibefort/blob/main/CONTRIBUTING.md)
+before opening a pull request. Please [report vulnerabilities privately](https://github.com/rajcracker/vibefort/security/advisories/new).

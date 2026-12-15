@@ -8,7 +8,8 @@
   },
   "files": [
     "dist",
-    "BRANDING.md",
+    "TRADEMARK.md",
+    "COMMERCIAL.md",
     "assets/logo-light.png",
     "assets/logo-dark.png"
   ],
@@ -31,7 +32,7 @@
     "bolt",
     "audit"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "commander": "^12.1.0"
   },
