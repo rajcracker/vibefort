@@ -42,3 +42,12 @@ npm run dev -- scan ./some-app
 npm test
 npm run build
 ```
+
+## License
+
+Vibefort’s code is available under the [MIT License](LICENSE). You may use,
+modify, distribute, and sell it. Include the copyright and permission notices
+in all copies or substantial portions of the software.
+
+The Vibefort name and logos are reserved. See [Branding](BRANDING.md) for
+guidance on naming forks and using the artwork.

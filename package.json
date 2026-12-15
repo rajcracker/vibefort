@@ -8,6 +8,7 @@
   },
   "files": [
     "dist",
+    "BRANDING.md",
     "assets/logo-light.png",
     "assets/logo-dark.png"
   ],
@@ -30,7 +31,7 @@
     "bolt",
     "audit"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "commander": "^12.1.0"
   },
