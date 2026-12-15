@@ -43,6 +43,12 @@ npm test
 npm run build
 ```
 
+## Sponsor Vibefort
+
+Want to help fund new checks and ongoing maintenance? Email
+[realmind.in@gmail.com](mailto:realmind.in@gmail.com?subject=Sponsor%20Vibefort)
+to discuss sponsoring Vibefort.
+
 ## License
 
 Vibefort’s code is available under the [MIT License](LICENSE). You may use,
