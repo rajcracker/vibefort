@@ -37,13 +37,31 @@ If installed, it also runs **gitleaks**, **semgrep** and **npm audit**, and mark
 
 Scores cover Security (35%), Tests (20%), Data safety (20%) and Deployment (15%). Performance (10%) is not measured yet; weights are renormalized until it is.
 
+## Downloads and privacy
+
+[![Monthly npm downloads](https://img.shields.io/npm/dm/vibefort)](https://www.npmjs.com/package/vibefort)
+
+The counter includes repeat downloads. Vibefort sends no install or usage
+telemetry. By default, no support ID is created. For support, you can generate
+a random ID stored in your user profile at `~/.vibefort/install-id` and share
+it yourself. It is shared across CLI versions on that profile.
+
+```bash
+vibefort install-id --create
+vibefort install-id           # show the ID without creating one
+vibefort install-id --delete
+```
+
 ## Development
+
+Use Node.js 24 for development. The packaged CLI supports Node.js 18 and later.
 
 ```bash
 npm ci
 npm run dev -- scan ./some-app
 npm test
 npm run build
+npm run smoke
 ```
 
 ## Sponsor Vibefort
