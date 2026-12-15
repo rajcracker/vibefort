@@ -3,3 +3,8 @@ dist
 .DS_Store
 audit/
 *.log
+/private/
+/assets/Vibefort_Playbook.pdf
+.env
+.env.*
+!.env.example

@@ -1,12 +1,48 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { homedir } from "node:os";
+import { randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
 import { Command } from "commander";
 import { toMarkdown, toTerminal } from "./report.js";
 import { scan } from "./scan.js";
 
 const program = new Command();
-program.name("vibefort").description("Fortify your vibe-coded app.").version("0.1.3");
+const { version } = createRequire(import.meta.url)("../package.json");
+program.name("vibefort").description("Fortify your vibe-coded app.").version(version);
+
+program.command("install-id")
+  .description("Show an optional local support ID. Nothing is sent to Vibefort.")
+  .option("--create", "create a random ID for this user if absent")
+  .option("--delete", "forget this user's ID")
+  .action((opts: { create?: boolean; delete?: boolean }) => {
+    const dir = path.join(homedir(), ".vibefort");
+    const file = path.join(dir, "install-id");
+    try {
+      if (opts.create && opts.delete) throw new Error("Choose either --create or --delete.");
+      if (opts.delete) {
+        fs.rmSync(file, { force: true });
+        console.log("No local support ID stored.");
+        return;
+      }
+      if (opts.create && !fs.existsSync(file)) {
+        fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+        fs.writeFileSync(file, randomUUID() + "\n", { flag: "wx", mode: 0o600 });
+      }
+      if (!fs.existsSync(file)) {
+        console.log("No local support ID. Run vibefort install-id --create to opt in.");
+        return;
+      }
+      const id = fs.readFileSync(file, "utf8").trim();
+      if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(id)) {
+        throw new Error("Invalid support ID. Use --delete to remove it.");
+      }
+      console.log(id);
+    } catch (error) {
+      program.error((error as Error).message);
+    }
+  });
 
 program
   .command("scan")
